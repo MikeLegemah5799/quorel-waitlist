@@ -32,8 +32,16 @@ export async function joinWaitlist(
       body: JSON.stringify({ secret, email, source: String(formData.get("source") ?? "") }),
       cache: "no-store",
     });
-    const data = await res.json();
-    if (!res.ok || !data.ok) throw new Error(`sheet responded ${res.status}`);
+    const text = await res.text();
+    let ok = false;
+    try {
+      ok = res.ok && JSON.parse(text).ok === true;
+    } catch {}
+    if (!ok) {
+      throw new Error(
+        `sheet responded ${res.status}: ${text.replace(/\s+/g, " ").slice(0, 120)}`,
+      );
+    }
   } catch (err) {
     console.error("[waitlist] failed to save signup", err);
     return { status: "error", message: "Something went wrong. Please try again." };
