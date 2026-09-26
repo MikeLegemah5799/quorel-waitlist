@@ -18,7 +18,25 @@ export async function joinWaitlist(
     return { status: "error", message: "Enter a valid work email to join." };
   }
 
-  // TODO: persist to your provider (Resend, Loops, Supabase, etc.).
-  console.log("[waitlist]", { email });
+  const url = process.env.WAITLIST_SHEET_URL;
+  const secret = process.env.WAITLIST_SHEET_SECRET;
+  if (!url || !secret) {
+    console.error("[waitlist] WAITLIST_SHEET_URL / WAITLIST_SHEET_SECRET not set");
+    return { status: "error", message: "Something went wrong. Please try again later." };
+  }
+
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ secret, email, source: String(formData.get("source") ?? "") }),
+      cache: "no-store",
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(`sheet responded ${res.status}`);
+  } catch (err) {
+    console.error("[waitlist] failed to save signup", err);
+    return { status: "error", message: "Something went wrong. Please try again." };
+  }
   return { status: "success" };
 }

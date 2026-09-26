@@ -41,6 +41,7 @@ export function WaitlistForm({
           className={hasError ? "error" : undefined}
           aria-invalid={hasError}
         />
+        <input type="hidden" name="source" value={id} />
         <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
         <button className="btn btn-primary" type="submit" disabled={pending}>
           {pending ? <span className="spinner" aria-label="Submitting" /> : "Join the waitlist"}
