@@ -1,3 +1,5 @@
+import { Compliance } from "./components/Compliance";
+import { Industries } from "./components/Industries";
 import { Mark } from "./components/Mark";
 import { SelfHealing } from "./components/SelfHealing";
 import { WaitlistForm } from "./components/WaitlistForm";
@@ -5,7 +7,14 @@ import { WaitlistForm } from "./components/WaitlistForm";
 const pains = [
   ["01", "Evals run post-deploy", "Most eval tooling watches production traffic after the fact. By the time a dashboard flags a bad response, a real user already saw it."],
   ["02", "No real-time context", "Generic evaluators don't see what your MCP server actually exposes, so they can't tell a legitimate tool call from a prompt-injected one."],
-  ["03", "Disconnected tooling", "A separate eval harness, a separate dashboard, a separate CI step. None of it lives where your agents actually run."],
+  ["03", "Handoffs have no audit trail", "When one agent hands work to another, most teams have no record of what was claimed or whether it was checked."],
+  ["04", "PII leaks look like normal output", "A leaked SSN or account number reads the same as any other sentence to a log parser."],
+];
+
+const pillars = [
+  ["Continuous Evaluation", "Every entry point, SDK, API, CI/CD pipeline, or agent to agent handoff, runs through the same eval engine. Heuristic checks catch the obvious. Judge tier escalation catches what needs real reasoning."],
+  ["Real-time Guardrails", "Policy rules gate every deploy. PII, injection attempts, and ungrounded claims get caught and flagged or blocked, before they reach a customer or an auditor."],
+  ["Cost & Latency Optimization", "Deterministic heuristics run first and resolve most checks in milliseconds. Judge tier reasoning only fires when a response actually needs it, so you get rigor without paying for it on every call."],
 ];
 
 const steps = [
@@ -30,7 +39,7 @@ const groups: {
     cards: [
       ["Native MCP compliance", "Wire in as a tool-call middleware, not a bolted-on wrapper. Your MCP server's existing tool schema just works.", <Icon key="i" color="#78dce8"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18" /></Icon>],
       ["CLI & SDK, not just MCP", "Not MCP-first yet? The same eval path is reachable from a plain SDK call or a CI/CD action.", <Icon key="i" color="#78dce8"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>],
-      ["Sub-10ms fast path", "Heuristic checks resolve in single-digit milliseconds. Judge-tier reasoning only runs when a call is genuinely ambiguous.", <Icon key="i" color="#78dce8"><path d="M13 2 3 14h7l-1 8 10-12h-7z" /></Icon>],
+      ["Millisecond fast path", "Heuristic checks resolve in milliseconds. Judge-tier reasoning only runs when a call is genuinely ambiguous.", <Icon key="i" color="#78dce8"><path d="M13 2 3 14h7l-1 8 10-12h-7z" /></Icon>],
     ],
   },
   {
@@ -46,7 +55,7 @@ const groups: {
     cards: [
       ["Live dashboard", "Eval score trends, active alerts, and recent runs, updated in real time as your agents actually operate.", <Icon key="i" color="#a9dc76"><path d="M3 3v18h18" /><path d="M18 17V9M13 17V5M8 17v-3" /></Icon>],
       ["Drift alerts", "Get told the moment a score trend breaks its baseline, routed to Slack, email, or a webhook.", <Icon key="i" color="#a9dc76"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z" /></Icon>],
-      ["Immutable audit trail", "Every gate decision logged append-only and hash-chained. The record an auditor actually accepts.", <Icon key="i" color="#a9dc76"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></Icon>],
+      ["Immutable audit trail", "Every gate decision logged append-only and hash-chained, tied to model version, policy, and timestamp. The record an auditor actually accepts.", <Icon key="i" color="#a9dc76"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></Icon>],
     ],
   },
   {
@@ -131,12 +140,14 @@ export default function Home() {
           </div>
         </section>
 
+        <Industries />
+
         <section>
           <div className="wrap">
             <div className="section-eyebrow">THE PROBLEM</div>
             <h2 className="section-title display">Evals that happen after your agent already shipped aren&apos;t evals. They&apos;re incident reports.</h2>
-            <p className="section-lead">Every team building with MCP-connected agents runs into the same three walls.</p>
-            <div className="ps-grid">
+            <p className="section-lead">Every team building with MCP-connected agents runs into the same four walls.</p>
+            <div className="ps-grid ps-grid-4">
               {pains.map(([n, t, b]) => (
                 <div className="pain-card" key={n}>
                   <div className="pnum">{n}</div>
@@ -149,6 +160,15 @@ export default function Home() {
               <div className="slabel">THE MCP-NATIVE FIX</div>
               <h3 className="display">One eval path, wired directly into your MCP server.</h3>
               <p>Quorel sits inside the protocol your agents already speak. Every tool call and response is graded in real time, heuristically first, escalating to judge-tier reasoning only when a call actually needs it, so gating adds milliseconds, not seconds.</p>
+            </div>
+            <div className="section-eyebrow pillars-eyebrow">THREE PILLARS</div>
+            <div className="ps-grid">
+              {pillars.map(([t, b]) => (
+                <div className="pain-card" key={t}>
+                  <h3 className="display">{t}</h3>
+                  <p>{b}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -193,6 +213,8 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <Compliance />
 
         <section className="final-cta">
           <div className="wrap">
