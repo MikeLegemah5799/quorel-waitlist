@@ -1,4 +1,5 @@
 import { Mark } from "./components/Mark";
+import { SelfHealing } from "./components/SelfHealing";
 import { WaitlistForm } from "./components/WaitlistForm";
 
 const pains = [
@@ -19,7 +20,11 @@ const Icon = ({ color, children }: { color: string; children: React.ReactNode })
   </div>
 );
 
-const groups = [
+const groups: {
+  label: string;
+  wide?: boolean;
+  cards: (string | React.ReactNode)[][];
+}[] = [
   {
     label: "Developer experience & integration",
     cards: [
@@ -44,6 +49,27 @@ const groups = [
       ["Immutable audit trail", "Every gate decision logged append-only and hash-chained. The record an auditor actually accepts.", <Icon key="i" color="#a9dc76"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></Icon>],
     ],
   },
+  {
+    label: "Self-healing",
+    wide: true,
+    cards: [
+      ["Fix suggestions", "Repeat gates carry a suggested_fix: the pattern, how often it recurred, what to try next.", <Icon key="i" color="#ffd866"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z" /></Icon>],
+      ["PII auto-redaction", "Redact the exact flagged span, re-run only the PII check, keep the original for audit.", <Icon key="i" color="#ffd866"><path d="M4 7h16M4 12h10M4 17h16" /></Icon>],
+      ["A2A reference restore", "Relink a lost source reference only when the claim already passed groundedness.", <Icon key="i" color="#ffd866"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></Icon>],
+      ["Healed status", "Healed is its own status, with an audit entry linked to the original gate event.", <Icon key="i" color="#ffd866"><path d="M20 6 9 17l-5-5" /></Icon>],
+    ],
+  },
+  {
+    label: "Workflow & surfaces",
+    cards: [
+      ["Live eval runs", "Watch eval runs as your agents operate.", <Icon key="i" color="#fc9867"><polygon points="6 4 20 12 6 20 6 4" /></Icon>],
+      ["Policies", "Define the rules each agent and environment is gated against.", <Icon key="i" color="#fc9867"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /></Icon>],
+      ["Reports & CSV export", "Reports on eval results, exportable to CSV.", <Icon key="i" color="#fc9867"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></Icon>],
+      ["Alert rules", "Set the conditions that fire an alert.", <Icon key="i" color="#fc9867"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></Icon>],
+      ["CI/CD deploy gates", "Block a deploy when an eval fails.", <Icon key="i" color="#fc9867"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 9a9 9 0 0 1-9 9" /><circle cx="18" cy="6" r="3" /></Icon>],
+      ["Search", "Find runs, handoffs, and gate decisions.", <Icon key="i" color="#fc9867"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>],
+    ],
+  },
 ];
 
 export default function Home() {
@@ -64,7 +90,7 @@ export default function Home() {
           <div className="wrap">
             <div className="eyebrow"><span className="dot" /> EARLY ACCESS · MCP-NATIVE EVAL GATING</div>
             <h1 className="display">Stop finding out your agent hallucinated <span className="accent">from a support ticket.</span></h1>
-            <p className="sub">Quorel plugs into your MCP server, SDK, or CI/CD pipeline and grades every agent response for hallucination, prompt injection, PII leaks, and unverified handoffs, before it ships. Not after your customer notices.</p>
+            <p className="sub">Quorel plugs into your MCP server, SDK, or CI/CD pipeline and grades every agent response for hallucination, prompt injection, PII leaks, and unverified handoffs, before it ships. Not after your customer notices. Quorel also self-heals what it can prove (PII spans, verified references) and gates the rest.</p>
 
             <WaitlistForm
               id="hero"
@@ -127,6 +153,8 @@ export default function Home() {
           </div>
         </section>
 
+        <SelfHealing />
+
         <section>
           <div className="wrap">
             <div className="section-eyebrow">HOW IT WORKS</div>
@@ -152,7 +180,7 @@ export default function Home() {
             {groups.map((g) => (
               <div className="feat-group" key={g.label}>
                 <div className="feat-group-label">{g.label}</div>
-                <div className="feat-bento">
+                <div className={g.wide ? "feat-bento feat-bento-wide" : "feat-bento"}>
                   {g.cards.map(([t, b, icon]) => (
                     <div className="feat-card" key={t as string}>
                       {icon}
@@ -176,6 +204,7 @@ export default function Home() {
                 <div className="incentive-pill"><span className="inum">#1</span> refer a team and move both of you up the list</div>
                 <div className="incentive-pill"><span className="inum">1:1</span> onboarding call with the founding engineer, not a support queue</div>
               </div>
+              <p className="plans-note">Self-healing is included on paid plans: fix suggestions and PII redaction from Team, A2A reference restore from Business. Not part of Free.</p>
               <WaitlistForm
                 id="cta"
                 micro="No spam. One email when your cohort opens."
