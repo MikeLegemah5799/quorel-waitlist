@@ -29,14 +29,15 @@ export function SelfHealing() {
           <div className="heal-card">
             <div className="heal-label">FIX SUGGESTIONS</div>
             <h3 className="display">Know why it keeps failing</h3>
-            <p>When the same agent is gated repeatedly on the same vector, the gate decision carries a <code>suggested_fix</code>: the pattern, how many times it recurred this week, and what to try next. Quorel suggests. It never changes your code.</p>
-            <Window name="gate decision">
+            <p>With fix suggestions switched on, a gated run carries a <code>suggested_fix</code>: the failing pattern, how many times that agent has hit it in the last 7 days, and what to try next. Quorel suggests. It never changes your code.</p>
+            <Window name="eval response (excerpt)">
               <pre>
-<span className="k">decision</span>: <span className="s">&quot;gated&quot;</span>{"\n"}
+<span className="k">status</span>: <span className="s">&quot;gated&quot;</span>{"\n"}
 <span className="k">suggested_fix</span>: {"{"}{"\n"}
 {"  "}<span className="k">pattern</span>: <span className="s">&quot;&lt;recurring failure&gt;&quot;</span>,{"\n"}
-{"  "}<span className="k">recurred_this_week</span>: <span className="n">&lt;n&gt;</span>,{"\n"}
-{"  "}<span className="k">try_next</span>: <span className="s">&quot;&lt;suggestion&gt;&quot;</span>{"\n"}
+{"  "}<span className="k">occurrences_7d</span>: <span className="n">&lt;n&gt;</span>,{"\n"}
+{"  "}<span className="k">summary</span>: <span className="s">&quot;&lt;summary&gt;&quot;</span>,{"\n"}
+{"  "}<span className="k">suggestion</span>: <span className="s">&quot;&lt;suggestion&gt;&quot;</span>{"\n"}
 {"}"}
               </pre>
             </Window>
@@ -44,16 +45,17 @@ export function SelfHealing() {
 
           <div className="heal-card">
             <div className="heal-label">PII AUTO-REDACTION</div>
-            <h3 className="display">Redact the span, re-check, ship</h3>
-            <p>If PII is the only thing blocking a run, Quorel redacts the exact flagged span and re-runs only the PII check. Pass, and the run is Healed with the redacted text. Fail, and the hard gate stands. The original output is kept for audit.</p>
+            <h3 className="display">Redact the span, re-check</h3>
+            <p>If PII is the only thing blocking a run, Quorel redacts the exact flagged span and re-runs only the PII check. Pass, and the run is Healed and returns the redacted text for your code to ship. Fail, and the block decision stands. The original output is kept for audit. Not available with zero data retention.</p>
             <Window name="pii heal">
               <pre>
-<span className="c">{"// before"}</span>{"\n"}
-<span className="k">status</span>: <span className="s">&quot;gated&quot;</span>, <span className="k">span</span>: <span className="s">&quot;&lt;flagged PII&gt;&quot;</span>{"\n"}
-<span className="c">{"// re-run pii check only"}</span>{"\n"}
+<span className="c">{"// gated on pii only:"}</span>{"\n"}
+<span className="c">{"// redact, re-run pii check"}</span>{"\n"}
 <span className="k">status</span>: <span className="s">&quot;healed&quot;</span>{"\n"}
-<span className="k">output</span>: <span className="s">&quot;… [REDACTED] …&quot;</span>{"\n"}
-<span className="k">original</span>: <span className="s">&quot;kept for audit&quot;</span>
+<span className="k">healing</span>: {"{"}{"\n"}
+{"  "}<span className="k">redacted_response</span>:{"\n"}
+{"    "}<span className="s">&quot;… [REDACTED] …&quot;</span>{"\n"}
+{"}"}
               </pre>
             </Window>
           </div>
@@ -61,14 +63,13 @@ export function SelfHealing() {
           <div className="heal-card">
             <div className="heal-label">A2A REFERENCE RESTORE</div>
             <h3 className="display">Restore only what Quorel already verified</h3>
-            <p>If a handoff lost its source reference but the exact claim passed groundedness earlier, Quorel restores the link to that prior eval. No prior eval means no heal. A fabricated claim is never healed, and no model call is made to decide.</p>
+            <p>If a handoff lost its source reference but the same agent&apos;s exact claim passed groundedness in the last 24 hours, Quorel restores the link to that prior eval. No prior eval means no heal. A fabricated claim is never healed, and no model call is made to decide.</p>
             <Window name="a2a heal">
               <pre>
-<span className="c">{"// before"}</span>{"\n"}
-<span className="k">status</span>: <span className="s">&quot;gated&quot;</span>, <span className="k">source_ref</span>: <span className="n">null</span>{"\n"}
-<span className="c">{"// claim passed groundedness earlier"}</span>{"\n"}
+<span className="c">{"// no source reference, but the"}</span>{"\n"}
+<span className="c">{"// claim passed groundedness"}</span>{"\n"}
 <span className="k">status</span>: <span className="s">&quot;healed&quot;</span>{"\n"}
-<span className="k">source_ref</span>: <span className="s">&quot;&lt;prior eval&gt;&quot;</span>{"\n"}
+<span className="k">restored_from</span>: <span className="s">&quot;&lt;prior eval&gt;&quot;</span>{"\n"}
 <span className="k">verification_mode</span>: <span className="s">&quot;blind_faith&quot;</span>
               </pre>
             </Window>

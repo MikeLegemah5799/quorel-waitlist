@@ -17,7 +17,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Quorel — Early Access",
   description:
-    "Quorel grades every agent response for hallucination, prompt injection, PII leaks and unverified handoffs before it ships. MCP-native eval gating. Join the waitlist.",
+    "Quorel checks agent responses for hallucination, prompt injection and PII leaks, audits handoffs, and returns a pass or block decision. MCP tools coming. Join the waitlist.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
