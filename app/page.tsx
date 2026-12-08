@@ -5,22 +5,23 @@ import { Mark } from "./components/Mark";
 import { Pricing } from "./components/Pricing";
 import { SelfHealing } from "./components/SelfHealing";
 import { WaitlistForm } from "./components/WaitlistForm";
+import { CONTACT_EMAIL, LEGAL_ENTITY } from "./site";
 
 const pains = [
   ["01", "Evals run post-deploy", "Most eval tooling watches production traffic after the fact. By the time a dashboard flags a bad response, a real user already saw it."],
-  ["02", "No real-time context", "Generic evaluators don't see the context your agent worked from, so they can't tell a grounded answer from an invented one."],
+  ["02", "No view of your context", "Generic evaluators don't see the context your agent worked from, so they can't tell a grounded answer from an invented one."],
   ["03", "Handoffs have no audit trail", "When one agent hands work to another, most teams have no record of what was claimed or whether it was checked."],
   ["04", "PII leaks look like normal output", "A leaked SSN or account number reads the same as any other sentence to a log parser."],
 ];
 
 const pillars = [
-  ["Continuous Evaluation", "SDK, REST API, and CI/CD evals run through the same eval engine, and agent-to-agent handoffs get their own trust-boundary audit. Heuristic checks run first. Judge-tier escalation handles scores near a threshold."],
-  ["Real-time Guardrails", "Policy rules check each response you send for PII, injection attempts, and ungrounded claims, and return a pass or block decision. Your code or pipeline enforces it."],
-  ["Cost & Latency Optimization", "Deterministic heuristics run first, with no model call. Judge-tier reasoning only fires when a score lands near a threshold, so you don't pay for it on every call."],
+  ["Continuous evaluation", "REST API evals run through the eval engine today (the SDK and CLI for CI/CD are coming to npm), and agent-to-agent handoffs get their own trust-boundary audit. Heuristic checks run first. Judge-tier escalation handles scores near a threshold."],
+  ["Pass-or-block gate", "Policy rules check each response you send for PII, injection attempts, and ungrounded claims, and return a pass or block verdict. Your code or pipeline enforces it."],
+  ["Heuristics first, judge only near a threshold", "Deterministic heuristics run first, with no model call. A judge model reviews only scores that land near a threshold, and it can answer asynchronously (HTTP 202, collect the result by run id)."],
 ];
 
 const steps = [
-  ["Connect your stack", "Call the REST API, use the TypeScript SDK, or run the quorel-verify CLI in CI. MCP tools are coming."],
+  ["Connect your stack", "Call the REST API, which works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools are coming."],
   ["Send what your agent produced", "Your code sends the prompt, response, and context, or the handoff, before acting on it."],
   ["Enforce the verdict", "Quorel returns a pass or block decision with the reason. Your code or pipeline enforces it."],
 ];
@@ -42,14 +43,14 @@ const groups: {
       cards: [
         ["MCP tools", <><Coming /> Tools your agent or orchestrator calls to get a verdict before a response ships.</>, <Icon key="i" color="#78dce8"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18" /></Icon>],
         ["REST API", "Send evals and handoff audits straight to the API, authenticated with scoped API keys.", <Icon key="i" color="#78dce8"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" /></Icon>],
-        ["SDK & CLI", "A TypeScript client and the quorel-verify CLI call the same eval path as the REST API.", <Icon key="i" color="#78dce8"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>],
+        ["SDK & CLI", <><Coming /> The TypeScript SDK and the quorel-verify CLI are coming to npm. They call the same eval path as the REST API, which works today.</>, <Icon key="i" color="#78dce8"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>],
         ["Heuristic fast path", "Deterministic checks run first, with no model call. Judge-tier reasoning is for scores that land near a policy threshold.", <Icon key="i" color="#78dce8"><path d="M13 2 3 14h7l-1 8 10-12h-7z" /></Icon>],
       ],
     },
     {
       label: "Evaluation mechanics",
       cards: [
-        ["Real-time guardrails", "Prompt injection, PII (SSNs, card numbers, IBANs), toxicity, groundedness against your context, and lexical similarity, scored on every eval request you send, not sampled.", <Icon key="i" color="#ff6188"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /></Icon>],
+        ["Pass-or-block checks", "Prompt injection, PII (pattern-based: SSNs, card numbers, IBANs), toxicity, groundedness (word overlap with your documents), and lexical similarity, scored on every eval request you send, not sampled.", <Icon key="i" color="#ff6188"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /></Icon>],
         ["A2A trust boundaries", "Audit agent-to-agent handoffs. A claim that arrives without a resolvable source reference gets a block decision.", <Icon key="i" color="#ff6188"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></Icon>],
         ["Custom thresholds", "Set thresholds and actions per policy, and choose the policy on each request.", <Icon key="i" color="#ff6188"><path d="M9 11l3 3 8-8" /><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /></Icon>],
       ],
@@ -89,7 +90,7 @@ const groups: {
         ["Policies", "Define the rules a request is gated against.", <Icon key="i" color="#fc9867"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /></Icon>],
         ["Reports & CSV export", "Reports on eval results, exportable to CSV.", <Icon key="i" color="#fc9867"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></Icon>],
         ["Alert rules", "Set the conditions that fire an alert.", <Icon key="i" color="#fc9867"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></Icon>],
-        ["CI/CD deploy gates", "quorel-verify exits non-zero when a case is gated, so your pipeline can block the deploy.", <Icon key="i" color="#fc9867"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 9a9 9 0 0 1-9 9" /><circle cx="18" cy="6" r="3" /></Icon>],
+        ["CI/CD deploy gates", <><Coming /> quorel-verify exits non-zero when a case is gated, so your pipeline can block the deploy.</>, <Icon key="i" color="#fc9867"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 9a9 9 0 0 1-9 9" /><circle cx="18" cy="6" r="3" /></Icon>],
         ["Search", "Find runs, policies, and reports.", <Icon key="i" color="#fc9867"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>],
       ],
     },
@@ -125,18 +126,15 @@ export default function Home() {
           <div className="wrap">
             <div className="eyebrow"><span className="dot" /> EARLY ACCESS · EVAL GATING · MCP TOOLS COMING</div>
             <h1 className="display">Stop finding out your agent hallucinated <span className="accent">from a support ticket.</span></h1>
-            <p className="sub">Quorel checks the agent responses you send it for hallucination, prompt injection, and PII leaks, audits agent-to-agent handoffs, and returns a pass or block decision your code enforces before anything ships. Connect over REST, SDK, or CI/CD. Where self-healing is switched on, Quorel repairs only what it can prove.</p>
+            <p className="sub">Quorel scores the agent responses you send it for groundedness against your documents, prompt injection, and PII, audits agent-to-agent handoffs, and returns a pass or block verdict your code enforces before anything ships. The REST API works today; the SDK and CLI are coming to npm. Where self-healing is switched on, Quorel repairs only what it can prove.</p>
             <p className="mcp-line"><Coming /> MCP tools your agent or orchestrator calls to get a verdict before a response ships.</p>
 
-            <WaitlistForm
-              id="hero"
-              micro="No spam. One email when your cohort opens. Unsubscribe anytime."
-              successNote="We'll email you the moment your cohort opens, along with your early-access perks below."
-            />
+            <WaitlistForm id="hero" />
 
             <div className="trust-row">
-              <div className="trust-stat"><strong>12% → 0%</strong> hallucination rate on a Fortune 500 contact-center AI platform</div>
-              <div className="trust-caption">Built by the team that ran that eval pipeline in production at AWS. Same thesis, now a product.</div>
+              {/* TODO(founder): ask before keeping this. The 12% -> 0% figure is prior work, the customer is
+                  unnamed, and the product repo's investor Q&A still lists a reference call and test-set size as open. */}
+              <div className="trust-caption">Founder background: led an eval pipeline for a multi-agent contact-center platform; reported pre-production hallucination fell from 12% to 0%. Prior work, not a Quorel result.</div>
             </div>
 
             <div className="hero-visual">
@@ -151,7 +149,7 @@ export default function Home() {
                 <div className="hv-body">
                   <pre>
                     <span className="c">{"// before replying, the agent calls a tool over MCP"}</span>{"\n"}
-                    <span className="k">tool_call</span>: <span className="s">&quot;check_groundedness&quot;</span>{"\n"}
+                    <span className="k">tool_call</span>: <span className="s">&quot;evaluate_response&quot;</span>{"\n"}
                     <span className="k">response</span>: <span className="s">&quot;Claim CL-88213 is confirmed closed.&quot;</span>{"\n"}
                     <span className="k">context</span>: <span className="s">&quot;CL-88213: under review.&quot;</span>
                   </pre>
@@ -188,7 +186,7 @@ export default function Home() {
             <div className="solution-banner">
               <div className="slabel">THE MCP-LED FIX <Coming /></div>
               <h3 className="display">One eval path your agent can call over MCP.</h3>
-              <p>MCP tools are coming: your agent or orchestrator will call them to get a verdict before a response ships. Today the same checks are available over REST, SDK, and CLI, heuristics first and judge-tier reasoning only when a score lands near a threshold.</p>
+              <p>MCP tools are coming: your agent or orchestrator will call them to get a verdict before a response ships. Today the same checks are available over the REST API (SDK and CLI are coming to npm), heuristics first and judge-tier reasoning only when a score lands near a threshold.</p>
             </div>
             <div className="section-eyebrow pillars-eyebrow">THREE PILLARS</div>
             <div className="ps-grid">
@@ -208,7 +206,9 @@ export default function Home() {
           <div className="wrap">
             <div className="section-eyebrow">HOW IT WORKS</div>
             <h2 className="section-title display">Three steps. No new infrastructure.</h2>
-            <p className="section-lead">Connect over REST, SDK, or CLI today. MCP tools are coming.</p>
+            <p className="section-lead">The REST API works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools are coming.</p>
+            {/* TODO(founder): link the product's dual-tier docs page (/docs/dual-tier-eval-architecture) here once it is public. */}
+            <p className="section-lead">What the first tier can and can&apos;t tell: groundedness is word overlap with your documents and similarity is a lexical comparison, so neither understands meaning. A judge model reviews only scores near a threshold. Accuracy has not been measured yet.</p>
             <div className="steps-row">
               {steps.map(([t, b], i) => (
                 <div className="step-item" key={t}>
@@ -259,18 +259,15 @@ export default function Home() {
           <div className="wrap">
             <div className="panel">
               <h2 className="display">Be in the first cohort.</h2>
-              <p className="sub">Early access opens in small batches, starting with teams already running MCP-connected agents in regulated environments.</p>
+              <p className="sub">Early access opens in small batches, starting with teams already running agents in regulated environments.</p>
+              {/* TODO(founder): the 1:1 onboarding call is not backed by anything in the product repo. Keep only if you will do it.
+                  The referral perk was dropped: no referral mechanism exists. */}
               <div className="incentive-row">
-                <div className="incentive-pill"><span className="inum">$100</span> in eval credits for everyone in the first cohort at launch</div>
-                <div className="incentive-pill"><span className="inum">#1</span><span><Coming /> refer a team and move both of you up the list</span></div>
+                <div className="incentive-pill"><span className="inum">500</span> Free plan: 500 eval runs and 100 judge calls per month</div>
                 <div className="incentive-pill"><span className="inum">1:1</span> onboarding call with the founding engineer, not a support queue</div>
               </div>
               <p className="plans-note">Planned pricing puts self-healing on paid plans: fix suggestions and PII redaction from Team, A2A reference restore from Business. Not part of Free.</p>
-              <WaitlistForm
-                id="cta"
-                micro="No spam. One email when your cohort opens."
-                successNote="We'll email you the moment your cohort opens, along with your early-access perks above."
-              />
+              <WaitlistForm id="cta" />
             </div>
           </div>
         </section>
@@ -279,8 +276,11 @@ export default function Home() {
       <footer className="site-footer">
         <div className="wrap">
           <div className="flinks">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
-          <div className="fcopy">© 2026 Quorel · mleg.tech</div>
+          <div className="fcopy">© 2026 {LEGAL_ENTITY}</div>
         </div>
       </footer>
     </>

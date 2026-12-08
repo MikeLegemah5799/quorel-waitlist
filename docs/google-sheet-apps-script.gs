@@ -15,14 +15,15 @@ function doPost(e) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    if (sheet.getLastRow() === 0) sheet.appendRow(["Timestamp", "Email", "Source"]);
+    if (sheet.getLastRow() === 0) sheet.appendRow(["Consent given (UTC)", "Email", "Source", "Policy version"]);
+    else if (sheet.getRange(1, 4).getValue() === "") sheet.getRange(1, 1, 1, 4).setValues([["Consent given (UTC)", "Email", "Source", "Policy version"]]);
 
     const email = String(body.email || "").toLowerCase();
     const emails = sheet.getLastRow() > 1
       ? sheet.getRange(2, 2, sheet.getLastRow() - 1, 1).getValues().flat()
       : [];
     if (!emails.includes(email)) {
-      sheet.appendRow([new Date(), email, String(body.source || "")]);
+      sheet.appendRow([String(body.consentAt || new Date().toISOString()), email, String(body.source || ""), String(body.policyVersion || "")]);
     }
     return out({ ok: true });
   } finally {

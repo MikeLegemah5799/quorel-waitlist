@@ -19,8 +19,9 @@ const plans: {
     suffix: "/mo",
     note: "",
     features: [
-      { label: "500 eval runs / month" },
-      { label: "SDK & REST API access" },
+      { label: "500 eval runs and 100 judge calls / month" },
+      { label: "REST API access" },
+      { label: "TypeScript SDK on npm", coming: true },
       { label: "MCP access", coming: true },
       { label: "1 project", coming: true },
       { label: "Community support", coming: true },
@@ -35,7 +36,7 @@ const plans: {
     features: [
       { label: "10,000 eval runs / month" },
       { label: "Dashboard & trend history" },
-      { label: "CI/CD deploy gating" },
+      { label: "CI/CD deploy gating (quorel-verify CLI)", coming: true },
       { label: "Slack & webhook alerting" },
       { label: "Email alerting", coming: true },
       { label: "Self-healing: fix suggestions & PII redaction" },
@@ -89,7 +90,7 @@ const matrix: { heading: string; rows: Row[] }[] = [
     heading: "LATENCY & PERFORMANCE",
     rows: [
       ["Per-run latency tracking", true, true, true],
-      ["CI/CD deploy gating", true, true, true],
+      ["CI/CD deploy gating", true, true, true, true],
       ["Historical version comparison", false, true, true, true],
     ],
   },

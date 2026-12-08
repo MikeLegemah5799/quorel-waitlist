@@ -1,12 +1,10 @@
+// TODO(founder): the product repo's pitch deck names finance, insurance and health care as the
+// target sectors. Energy, transport, telecom, food and mining were dropped because nothing in
+// the product repo supports them as targets. Add any back only if they are real.
 const industries = [
-  "Healthcare & Pharmaceuticals",
-  "Finance & Banking",
-  "Energy & Utilities",
-  "Transportation & Aviation",
-  "Telecommunications & Media",
   "Insurance",
-  "Food & Agriculture",
-  "Mining & Firearms",
+  "Finance & Banking",
+  "Health care (no PHI yet: no BAA)",
 ];
 
 export function Industries() {
