@@ -17,7 +17,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Quorel — Early Access",
   description:
-    "Quorel checks agent responses for hallucination, prompt injection and PII leaks, audits handoffs, and returns a pass or block decision. MCP tools coming. Join the waitlist.",
+    "Quorel checks agent responses for hallucination, prompt injection and PII leaks, audits handoffs, and returns a pass or block decision over REST and MCP. Join the waitlist.",
   // Absolute base for og:image URLs. Unset on Vercel, Next falls back to the production URL.
   ...(process.env.NEXT_PUBLIC_SITE_URL && { metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL) }),
   openGraph: {

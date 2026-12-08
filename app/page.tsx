@@ -21,7 +21,7 @@ const pillars = [
 ];
 
 const steps = [
-  ["Connect your stack", "Call the REST API, which works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools are coming."],
+  ["Connect your stack", "Call the REST API, which works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools work today too: evaluate_response, get_eval_run and audit_handoff."],
   ["Send what your agent produced", "Your code sends the prompt, response, and context, or the handoff, before acting on it."],
   ["Enforce the verdict", "Quorel returns a pass or block decision with the reason. Your code or pipeline enforces it."],
 ];
@@ -41,7 +41,7 @@ const groups: {
       label: "Developer experience & integration",
       wide: true,
       cards: [
-        ["MCP tools", <><Coming /> Tools your agent or orchestrator calls to get a verdict before a response ships.</>, <Icon key="i" color="#78dce8"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18" /></Icon>],
+        ["MCP tools", "Tools your agent or orchestrator calls to get a verdict before a response ships: evaluate_response, get_eval_run and audit_handoff.", <Icon key="i" color="#78dce8"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18" /></Icon>],
         ["REST API", "Send evals and handoff audits straight to the API, authenticated with scoped API keys.", <Icon key="i" color="#78dce8"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" /></Icon>],
         ["SDK & CLI", <><Coming /> The TypeScript SDK and the quorel-verify CLI are coming to npm. They call the same eval path as the REST API, which works today.</>, <Icon key="i" color="#78dce8"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>],
         ["Heuristic fast path", "Deterministic checks run first, with no model call. Judge-tier reasoning is for scores that land near a policy threshold.", <Icon key="i" color="#78dce8"><path d="M13 2 3 14h7l-1 8 10-12h-7z" /></Icon>],
@@ -124,10 +124,10 @@ export default function Home() {
       <main>
         <section className="hero">
           <div className="wrap">
-            <div className="eyebrow"><span className="dot" /> EARLY ACCESS · EVAL GATING · MCP TOOLS COMING</div>
+            <div className="eyebrow"><span className="dot" /> EARLY ACCESS · EVAL GATING · REST + MCP</div>
             <h1 className="display">Stop finding out your agent hallucinated <span className="accent">from a support ticket.</span></h1>
             <p className="sub">Quorel scores the agent responses you send it for groundedness against your documents, prompt injection, and PII, audits agent-to-agent handoffs, and returns a pass or block verdict your code enforces before anything ships. The REST API works today; the SDK and CLI are coming to npm. Where self-healing is switched on, Quorel repairs only what it can prove.</p>
-            <p className="mcp-line"><Coming /> MCP tools your agent or orchestrator calls to get a verdict before a response ships.</p>
+            <p className="mcp-line">MCP tools your agent or orchestrator calls to get a verdict before a response ships.</p>
 
             <WaitlistForm id="hero" />
 
@@ -143,8 +143,7 @@ export default function Home() {
                   <div className="hv-dot" style={{ background: "#ff6188" }} />
                   <div className="hv-dot" style={{ background: "#ffd866" }} />
                   <div className="hv-dot" style={{ background: "#a9dc76" }} />
-                  <span className="fname">Illustration: planned MCP flow</span>
-                  <Coming />
+                  <span className="fname">Illustration: MCP flow</span>
                 </div>
                 <div className="hv-body">
                   <pre>
@@ -184,9 +183,9 @@ export default function Home() {
               ))}
             </div>
             <div className="solution-banner">
-              <div className="slabel">THE MCP-LED FIX <Coming /></div>
+              <div className="slabel">THE MCP-LED FIX</div>
               <h3 className="display">One eval path your agent can call over MCP.</h3>
-              <p>MCP tools are coming: your agent or orchestrator will call them to get a verdict before a response ships. Today the same checks are available over the REST API (SDK and CLI are coming to npm), heuristics first and judge-tier reasoning only when a score lands near a threshold.</p>
+              <p>Your agent or orchestrator calls the MCP tools to get a verdict before a response ships. The same checks are available over the REST API (SDK and CLI are coming to npm), heuristics first and judge-tier reasoning only when a score lands near a threshold.</p>
             </div>
             <div className="section-eyebrow pillars-eyebrow">THREE PILLARS</div>
             <div className="ps-grid">
@@ -206,7 +205,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section-eyebrow">HOW IT WORKS</div>
             <h2 className="section-title display">Three steps. No new infrastructure.</h2>
-            <p className="section-lead">The REST API works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools are coming.</p>
+            <p className="section-lead">The REST API works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools work today.</p>
             {/* TODO(founder): link the product's dual-tier docs page (/docs/dual-tier-eval-architecture) here once it is public. */}
             <p className="section-lead">What the first tier can and can&apos;t tell: groundedness is word overlap with your documents and similarity is a lexical comparison, so neither understands meaning. A judge model reviews only scores near a threshold. Accuracy has not been measured yet.</p>
             <div className="steps-row">

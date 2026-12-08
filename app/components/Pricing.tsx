@@ -22,7 +22,7 @@ const plans: {
       { label: "500 eval runs and 100 judge calls / month" },
       { label: "REST API access" },
       { label: "TypeScript SDK on npm", coming: true },
-      { label: "MCP access", coming: true },
+      { label: "MCP access" },
       { label: "1 project", coming: true },
       { label: "Community support", coming: true },
     ],
