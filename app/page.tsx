@@ -42,7 +42,8 @@ const groups: {
       wide: true,
       cards: [
         ["MCP tools", "Tools your agent or orchestrator calls to get a verdict before a response ships: evaluate_response, get_eval_run and audit_handoff.", <Icon key="i" color="#78dce8"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18" /></Icon>],
-        ["REST API", "Send evals and handoff audits straight to the API, authenticated with scoped API keys.", <Icon key="i" color="#78dce8"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" /></Icon>],
+        ["MCP manifest scan, pin & drift gate", <>You submit an MCP server&apos;s tools/list manifest; Quorel scans it for injection-style tool descriptions, hashes it, and can pin an approved version and flag drift when it changes. A human approves a pin. Quorel never connects to your MCP server. Limits: tools only, scanning can be evaded, and a pin approves a manifest, not behavior. Enabled per workspace (off by default). REST works today; the quorel-verify mcp CLI command and the GitHub Action option are <Coming /> with the npm publish.</>, <Icon key="i" color="#78dce8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></Icon>],
+        ["REST API", "Send evals and handoff audits straight to the API, authenticated with scoped API keys. An API key can be limited to a named set of agents, fixed at creation; it applies to REST and MCP calls.", <Icon key="i" color="#78dce8"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" /></Icon>],
         ["SDK & CLI", <><Coming /> The TypeScript SDK and the quorel-verify CLI are coming to npm. They call the same eval path as the REST API, which works today.</>, <Icon key="i" color="#78dce8"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>],
         ["Heuristic fast path", "Deterministic checks run first, with no model call. Judge-tier reasoning is for scores that land near a policy threshold.", <Icon key="i" color="#78dce8"><path d="M13 2 3 14h7l-1 8 10-12h-7z" /></Icon>],
       ],
@@ -50,7 +51,7 @@ const groups: {
     {
       label: "Evaluation mechanics",
       cards: [
-        ["Pass-or-block checks", "Prompt injection, PII (pattern-based: SSNs, card numbers, IBANs), toxicity, groundedness (word overlap with your documents), and lexical similarity, scored on every eval request you send, not sampled.", <Icon key="i" color="#ff6188"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /></Icon>],
+        ["Pass-or-block checks", "Prompt injection, PII (pattern-based: SSNs, card numbers, IBANs), toxicity, groundedness (word overlap with your documents), and lexical similarity, scored on every eval request you send, not sampled. Workspaces can opt in to embedding scores from Voyage AI. They are recorded next to the lexical scores and never gate a decision, because there is no calibration data for them yet. Nothing is sent to Voyage AI for zero-retention workspaces.", <Icon key="i" color="#ff6188"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /></Icon>],
         ["A2A trust boundaries", "Audit agent-to-agent handoffs. A claim that arrives without a resolvable source reference gets a block decision.", <Icon key="i" color="#ff6188"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></Icon>],
         ["Custom thresholds", "Set thresholds and actions per policy. A request that names a policy always uses it. Otherwise it uses the one active policy whose \"Applies to\" scope lists its agent_id, narrowed by the policy trigger (Production, CI/CD or Manual, set by the API key's scope), or else the default policy.", <Icon key="i" color="#ff6188"><path d="M9 11l3 3 8-8" /><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /></Icon>],
         ["Regression checks", "A policy can fail a run whose score dropped more than a set amount against the last passed run of the same case_id, even if it still clears the threshold. Runs can be grouped into suites. Works through the REST API today.", <Icon key="i" color="#ff6188"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></Icon>],
@@ -60,7 +61,7 @@ const groups: {
       label: "Analytics & observability",
       cards: [
         ["Dashboard", "Eval score trends, active alerts, and recent runs from your own eval traffic.", <Icon key="i" color="#a9dc76"><path d="M3 3v18h18" /><path d="M18 17V9M13 17V5M8 17v-3" /></Icon>],
-        ["Failure alerts", <>Alert triggers: any failed result, any flagged result, a failed PII check, an agent-to-agent trust violation, an undeclared agent-to-agent pathway, agent card drift, or an eval score below 0.85. Sent to Slack or a webhook. Email alerts: <Coming /></>, <Icon key="i" color="#a9dc76"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z" /></Icon>],
+        ["Failure alerts", <>Alert triggers: any failed result, any flagged result, a failed PII check, an agent-to-agent trust violation, an undeclared agent-to-agent pathway, agent card drift, or an eval score below 0.85. Sent to Slack, a webhook, or email. Email goes to the addresses of current workspace members.</>, <Icon key="i" color="#a9dc76"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z" /></Icon>],
         ["Signed verdict receipts", "Where receipts are switched on, a verdict comes with a signed receipt that anyone can verify without an account, against Quorel's published public keys.", <Icon key="i" color="#a9dc76"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="m9 15 2 2 4-4" /></Icon>],
         ["Immutable audit trail", "Every gate decision logged append-only and hash-chained, tied to policy and timestamp.", <Icon key="i" color="#a9dc76"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></Icon>],
       ],
@@ -81,6 +82,8 @@ const groups: {
       cards: [
         ["Signed webhooks", "Alert webhooks are signed with HMAC-SHA256, so your receiver can verify they came from Quorel.", <Icon key="i" color="#ab9df2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></Icon>],
         ["Team invites & roles", "Invite teammates with a link and assign Admin, Engineer, Compliance, or Viewer roles.", <Icon key="i" color="#ab9df2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /><circle cx="9" cy="7" r="4" /></Icon>],
+        ["Email notifications & invitations", "Members can opt in to a per-category notification email digest. It is off by default, with one-click unsubscribe. Onboarding invitations are emailed.", <Icon key="i" color="#ab9df2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Icon>],
+        ["Single sign-on (Business and Enterprise)", "An Admin claims an email domain, proves it with a DNS TXT record, and people with a verified address on that domain join the workspace automatically with a default role. Sign-in uses an enterprise SAML/OIDC connection configured for your workspace.", <Icon key="i" color="#ab9df2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Icon>],
         ["Per-tenant data isolation", "Postgres row-level security scopes every tenant's data to that tenant.", <Icon key="i" color="#ab9df2"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></Icon>],
         ["Zero data retention", "A per-tenant option: prompt, response, and context text from eval runs isn't stored, and judge-tier escalation and PII healing are skipped. Claims sent to the handoff audit are still stored.", <Icon key="i" color="#ab9df2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></Icon>],
       ],
@@ -93,13 +96,12 @@ const groups: {
         ["Reports & CSV export", "Reports on eval results, exportable to CSV.", <Icon key="i" color="#fc9867"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></Icon>],
         ["Alert rules", "Set the conditions that fire an alert.", <Icon key="i" color="#fc9867"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></Icon>],
         ["CI/CD deploy gates", <><Coming /> quorel-verify exits non-zero when a case is gated, so your pipeline can block the deploy. A GitHub Action that runs it and comments on the pull request is also coming; both wait on the SDK being published to npm.</>, <Icon key="i" color="#fc9867"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 9a9 9 0 0 1-9 9" /><circle cx="18" cy="6" r="3" /></Icon>],
-        ["Search", "Find runs, policies, and reports.", <Icon key="i" color="#fc9867"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>],
+        ["Search", "Find runs, policies, reports, and A2A handoffs.", <Icon key="i" color="#fc9867"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>],
       ],
     },
   ];
 
 const upcoming = [
-  "SSO",
   "Separate engineer and compliance views",
   "PDF audit reports (CSV export works today)",
   "Historical version comparison",
@@ -209,7 +211,7 @@ export default function Home() {
             <h2 className="section-title display">Three steps. No new infrastructure.</h2>
             <p className="section-lead">The REST API works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools work today.</p>
             {/* TODO(founder): link the product's dual-tier docs page (/docs/dual-tier-eval-architecture) here once it is public. */}
-            <p className="section-lead">What the first tier can and can&apos;t tell: groundedness is word overlap with your documents and similarity is a lexical comparison, so neither understands meaning. A judge model reviews only scores near a threshold. Accuracy has not been measured yet.</p>
+            <p className="section-lead">What the first tier can and can&apos;t tell: groundedness is word overlap with your documents and similarity is a lexical comparison, so neither understands meaning. Opt-in embedding scores are recorded beside them but never gate a decision, because there is no calibration data for them yet. A judge model reviews only scores near a threshold. Accuracy has not been measured yet.</p>
             <div className="steps-row">
               {steps.map(([t, b], i) => (
                 <div className="step-item" key={t}>
