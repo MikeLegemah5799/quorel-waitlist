@@ -159,10 +159,6 @@ export function Pricing() {
           ))}
         </div>
 
-        <div className="selfhost">
-          <p>On-prem available for Enterprise, talk to us <Coming /></p>
-        </div>
-
         <div className="matrix-scroll">
           <table className="matrix">
             <caption className="sr-only">Planned features in Team, Business and Enterprise</caption>
