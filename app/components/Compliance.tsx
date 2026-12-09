@@ -5,6 +5,7 @@ import { Coming } from "./Coming";
 const badges = [
   "Per-tenant row-level security",
   "Append-only, hash-chained audit trail",
+  "Signed verdict receipts anyone can verify without an account",
 ];
 
 const limits = [

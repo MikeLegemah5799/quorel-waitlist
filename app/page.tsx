@@ -16,7 +16,7 @@ const pains = [
 
 const pillars = [
   ["Continuous evaluation", "REST API evals run through the eval engine today (the SDK and CLI for CI/CD are coming to npm), and agent-to-agent handoffs get their own trust-boundary audit. Heuristic checks run first. Judge-tier escalation handles scores near a threshold."],
-  ["Pass-or-block gate", "Policy rules check each response you send for PII, injection attempts, and ungrounded claims, and return a pass or block verdict. Your code or pipeline enforces it."],
+  ["Pass-or-block gate", "Policy rules check each response you send for PII, injection attempts, and ungrounded claims, and return a pass or block verdict. A request that names a policy uses it; otherwise Quorel uses the one active policy whose \"Applies to\" scope lists the agent, or the default policy. Your code or pipeline enforces the verdict."],
   ["Heuristics first, judge only near a threshold", "Deterministic heuristics run first, with no model call. A judge model reviews only scores that land near a threshold, and it can answer asynchronously (HTTP 202, collect the result by run id)."],
 ];
 
@@ -52,14 +52,16 @@ const groups: {
       cards: [
         ["Pass-or-block checks", "Prompt injection, PII (pattern-based: SSNs, card numbers, IBANs), toxicity, groundedness (word overlap with your documents), and lexical similarity, scored on every eval request you send, not sampled.", <Icon key="i" color="#ff6188"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /></Icon>],
         ["A2A trust boundaries", "Audit agent-to-agent handoffs. A claim that arrives without a resolvable source reference gets a block decision.", <Icon key="i" color="#ff6188"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></Icon>],
-        ["Custom thresholds", "Set thresholds and actions per policy, and choose the policy on each request.", <Icon key="i" color="#ff6188"><path d="M9 11l3 3 8-8" /><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /></Icon>],
+        ["Custom thresholds", "Set thresholds and actions per policy. A request that names a policy always uses it. Otherwise it uses the one active policy whose \"Applies to\" scope lists its agent_id, narrowed by the policy trigger (Production, CI/CD or Manual, set by the API key's scope), or else the default policy.", <Icon key="i" color="#ff6188"><path d="M9 11l3 3 8-8" /><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" /></Icon>],
+        ["Regression checks", "A policy can fail a run whose score dropped more than a set amount against the last passed run of the same case_id, even if it still clears the threshold. Runs can be grouped into suites. Works through the REST API today.", <Icon key="i" color="#ff6188"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></Icon>],
       ],
     },
     {
       label: "Analytics & observability",
       cards: [
         ["Dashboard", "Eval score trends, active alerts, and recent runs from your own eval traffic.", <Icon key="i" color="#a9dc76"><path d="M3 3v18h18" /><path d="M18 17V9M13 17V5M8 17v-3" /></Icon>],
-        ["Failure alerts", <>Alerts on a failed run, flagged run, PII failure, mean score below 0.85, or agent-to-agent violation, sent to Slack or a webhook. Email alerts: <Coming /></>, <Icon key="i" color="#a9dc76"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z" /></Icon>],
+        ["Failure alerts", <>Alert triggers: any failed result, any flagged result, a failed PII check, an agent-to-agent trust violation, an undeclared agent-to-agent pathway, agent card drift, or an eval score below 0.85. Sent to Slack or a webhook. Email alerts: <Coming /></>, <Icon key="i" color="#a9dc76"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z" /></Icon>],
+        ["Signed verdict receipts", "Where receipts are switched on, a verdict comes with a signed receipt that anyone can verify without an account, against Quorel's published public keys.", <Icon key="i" color="#a9dc76"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="m9 15 2 2 4-4" /></Icon>],
         ["Immutable audit trail", "Every gate decision logged append-only and hash-chained, tied to policy and timestamp.", <Icon key="i" color="#a9dc76"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></Icon>],
       ],
     },
@@ -90,7 +92,7 @@ const groups: {
         ["Policies", "Define the rules a request is gated against.", <Icon key="i" color="#fc9867"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /></Icon>],
         ["Reports & CSV export", "Reports on eval results, exportable to CSV.", <Icon key="i" color="#fc9867"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></Icon>],
         ["Alert rules", "Set the conditions that fire an alert.", <Icon key="i" color="#fc9867"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></Icon>],
-        ["CI/CD deploy gates", <><Coming /> quorel-verify exits non-zero when a case is gated, so your pipeline can block the deploy.</>, <Icon key="i" color="#fc9867"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 9a9 9 0 0 1-9 9" /><circle cx="18" cy="6" r="3" /></Icon>],
+        ["CI/CD deploy gates", <><Coming /> quorel-verify exits non-zero when a case is gated, so your pipeline can block the deploy. A GitHub Action that runs it and comments on the pull request is also coming; both wait on the SDK being published to npm.</>, <Icon key="i" color="#fc9867"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 9a9 9 0 0 1-9 9" /><circle cx="18" cy="6" r="3" /></Icon>],
         ["Search", "Find runs, policies, and reports.", <Icon key="i" color="#fc9867"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>],
       ],
     },
