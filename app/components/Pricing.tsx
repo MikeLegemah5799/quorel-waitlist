@@ -50,7 +50,7 @@ const plans: {
     features: [
       { label: "Everything in Team" },
       { label: "Audit exports (CSV)" },
-      { label: "PDF audit reports", coming: true },
+      { label: "PDF audit reports" },
       { label: "Separate engineer & compliance views", coming: true },
       { label: "SSO" },
       { label: "A2A trust-boundary evals" },
@@ -99,7 +99,7 @@ const matrix: { heading: string; rows: Row[] }[] = [
       ["RBAC: engineer / compliance views", false, true, true, true],
       ["SSO", false, true, true],
       ["Audit exports (CSV)", false, true, true],
-      ["Audit exports (PDF)", false, true, true, true],
+      ["Audit exports (PDF)", false, true, true],
       ["SOC 2 evidence package", false, false, true, true],
       ["Dedicated data residency", false, false, true, true],
     ],
