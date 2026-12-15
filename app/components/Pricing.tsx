@@ -21,10 +21,10 @@ const plans: {
     features: [
       { label: "500 eval runs and 100 judge calls / month" },
       { label: "REST API access" },
-      { label: "TypeScript SDK on npm", coming: true },
+      { label: "TypeScript SDK on npm" },
       { label: "MCP access" },
-      { label: "1 project", coming: true },
-      { label: "Community support", coming: true },
+      { label: "1 project" },
+      { label: "Community support" },
     ],
   },
   {
@@ -36,7 +36,8 @@ const plans: {
     features: [
       { label: "10,000 eval runs / month" },
       { label: "Dashboard & trend history" },
-      { label: "CI/CD deploy gating (quorel-verify CLI)", coming: true },
+      { label: "CI/CD deploy gating (quorel-verify CLI)" },
+      { label: "Audit exports (CSV and PDF)" },
       { label: "Slack, webhook & email alerting" },
       { label: "Self-healing: fix suggestions & PII redaction" },
     ],
@@ -49,9 +50,8 @@ const plans: {
     note: "or $1,199/mo billed annually",
     features: [
       { label: "Everything in Team" },
-      { label: "Audit exports (CSV)" },
-      { label: "PDF audit reports" },
-      { label: "Separate engineer & compliance views", coming: true },
+      { label: "Evidence packs and gate waivers" },
+      { label: "Separate engineer & compliance views" },
       { label: "SSO" },
       { label: "A2A trust-boundary evals" },
       { label: "A2A reference restore (self-healing)" },
@@ -67,7 +67,7 @@ const plans: {
       { label: "Dedicated infrastructure", coming: true },
       { label: "Data residency by region", coming: true },
       { label: "SOC 2 evidence package", coming: true },
-      { label: "Dedicated onboarding & SLA", coming: true },
+      { label: "Dedicated onboarding & SLA" },
     ],
   },
 ];
@@ -89,17 +89,18 @@ const matrix: { heading: string; rows: Row[] }[] = [
     heading: "LATENCY & PERFORMANCE",
     rows: [
       ["Per-run latency tracking", true, true, true],
-      ["CI/CD deploy gating", true, true, true, true],
+      ["CI/CD deploy gating", true, true, true],
       ["Historical version comparison", false, true, true, true],
     ],
   },
   {
     heading: "SECURITY & COMPLIANCE",
     rows: [
-      ["RBAC: engineer / compliance views", false, true, true, true],
+      ["RBAC: engineer / compliance views", false, true, true],
       ["SSO", false, true, true],
-      ["Audit exports (CSV)", false, true, true],
-      ["Audit exports (PDF)", false, true, true],
+      ["Audit exports (CSV and PDF)", true, true, true],
+      ["Evidence packs (OWASP LLM Top 10, NIST AI RMF)", false, true, true],
+      ["Time-limited gate waivers", false, true, true],
       ["SOC 2 evidence package", false, false, true, true],
       ["Dedicated data residency", false, false, true, true],
     ],
@@ -114,7 +115,7 @@ const matrix: { heading: string; rows: Row[] }[] = [
   },
   {
     heading: "SUPPORT",
-    rows: [["Support channel & SLA", "Community", "Email, 1 business day", "Dedicated Slack + SLA", true]],
+    rows: [["Support channel & SLA", "Community", "Email, 1 business day", "Dedicated Slack + SLA"]],
   },
 ];
 

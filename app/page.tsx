@@ -15,13 +15,13 @@ const pains = [
 ];
 
 const pillars = [
-  ["Continuous evaluation", "REST API evals run through the eval engine today (the SDK and CLI for CI/CD are coming to npm), and agent-to-agent handoffs get their own trust-boundary audit. Heuristic checks run first. Judge-tier escalation handles scores near a threshold."],
+  ["Continuous evaluation", "REST API evals run through the eval engine today (the TypeScript SDK and CLI for CI/CD are on npm as @quorel/sdk), and agent-to-agent handoffs get their own trust-boundary audit. Heuristic checks run first. Judge-tier escalation handles scores near a threshold."],
   ["Pass-or-block gate", "Policy rules check each response you send for PII, injection attempts, and ungrounded claims, and return a pass or block verdict. A request that names a policy uses it; otherwise Quorel uses the one active policy whose \"Applies to\" scope lists the agent, or the default policy. Your code or pipeline enforces the verdict."],
   ["Heuristics first, judge only near a threshold", "Deterministic heuristics run first, with no model call. A judge model reviews only scores that land near a threshold, and it can answer asynchronously (HTTP 202, collect the result by run id)."],
 ];
 
 const steps = [
-  ["Connect your stack", "Call the REST API, which works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools work today too: evaluate_response, get_eval_run and audit_handoff."],
+  ["Connect your stack", "Call the REST API, or install the TypeScript SDK and quorel-verify CLI from npm (@quorel/sdk). MCP tools work today too: evaluate_response, get_eval_run and audit_handoff."],
   ["Send what your agent produced", "Your code sends the prompt, response, and context, or the handoff, before acting on it."],
   ["Enforce the verdict", "Quorel returns a pass or block decision with the reason. Your code or pipeline enforces it."],
 ];
@@ -44,7 +44,7 @@ const groups: {
         ["MCP tools", "Tools your agent or orchestrator calls to get a verdict before a response ships: evaluate_response, get_eval_run and audit_handoff.", <Icon key="i" color="#78dce8"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18" /></Icon>],
         ["MCP manifest scan, pin & drift gate", <>You submit an MCP server&apos;s tools/list manifest; Quorel scans it for injection-style tool descriptions, hashes it, and can pin an approved version and flag drift when it changes. A human approves a pin. A dashboard shows a servers list, a server detail with check history and pin history, and a check review screen with a diff against the pinned version and the approve action; it appears only in workspaces where the feature is switched on. Quorel never connects to your MCP server. Limits: tools only, scanning can be evaded, and a pin approves a manifest, not behavior. Enabled per workspace (off by default). REST works today; the quorel-verify mcp CLI command and the GitHub Action option are <Coming /> with the npm publish.</>, <Icon key="i" color="#78dce8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></Icon>],
         ["REST API", "Send evals and handoff audits straight to the API, authenticated with scoped API keys. An API key can be limited to a named set of agents, fixed at creation; it applies to REST and MCP calls.", <Icon key="i" color="#78dce8"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" /></Icon>],
-        ["SDK & CLI", <><Coming /> The TypeScript SDK and the quorel-verify CLI are coming to npm. They call the same eval path as the REST API, which works today.</>, <Icon key="i" color="#78dce8"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>],
+        ["SDK & CLI", <>The TypeScript SDK and the quorel-verify CLI are published on npm as @quorel/sdk. They call the same eval path as the REST API and MCP tools. Hosted access opens with early access.</>, <Icon key="i" color="#78dce8"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>],
         ["Heuristic fast path", "Deterministic checks run first, with no model call. Judge-tier reasoning is for scores that land near a policy threshold.", <Icon key="i" color="#78dce8"><path d="M13 2 3 14h7l-1 8 10-12h-7z" /></Icon>],
       ],
     },
@@ -82,11 +82,13 @@ const groups: {
       wide: true,
       cards: [
         ["Signed webhooks", "Alert webhooks are signed with HMAC-SHA256, so your receiver can verify they came from Quorel.", <Icon key="i" color="#ab9df2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></Icon>],
-        ["Team invites & roles", "Invite teammates with a link and assign Admin, Engineer, Compliance, or Viewer roles.", <Icon key="i" color="#ab9df2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /><circle cx="9" cy="7" r="4" /></Icon>],
+        ["Team invites & roles", "Invite teammates with a link and assign Admin, Engineer, Compliance, or Viewer roles. The Compliance role is on Business and Enterprise.", <Icon key="i" color="#ab9df2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /><circle cx="9" cy="7" r="4" /></Icon>],
         ["Email notifications & invitations", "Members can opt in to a per-category notification email digest. It is off by default, with one-click unsubscribe. Onboarding invitations are emailed.", <Icon key="i" color="#ab9df2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></Icon>],
         ["Single sign-on (Business and Enterprise)", "An Admin claims an email domain, proves it with a DNS TXT record, and people with a verified address on that domain join the workspace automatically with a default role. Sign-in uses an enterprise SAML/OIDC connection configured for your workspace.", <Icon key="i" color="#ab9df2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></Icon>],
         ["Evidence packs & public verifier", "Admins and Compliance can request a signed evidence pack for a date range: a zip with a manifest, per-control coverage, run and gate CSVs, receipts, audit checkpoints, a summary PDF and a VERIFY.md. It holds no prompt or response text. Anyone can check a pack against Quorel's published keys on a public verify page, with no account. Limits: coverage is mapped to two frameworks only, OWASP Top 10 for LLM Applications 2025 and NIST AI RMF 1.0. Every mapping is partial or evidence-based, and none is a claim of conformance or certification. EU AI Act, ISO 42001 and SOC 2 are not offered. This is not a SOC 2 evidence package. Evidence packs are API-only today, with no dashboard screen yet.", <Icon key="i" color="#ab9df2"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4" /></Icon>],
         ["Waivers: gate exceptions with a paper trail", "A blocked CI/CD or manual run can be waived by a named person for a bounded time. A waiver is an immutable record scoped to one policy and case (and optionally one commit), covering only the exact blocking reasons. Human sessions only: API keys can't request or decide one, and nobody approves their own waiver (Admin and Compliance decide; Admin, Engineer and Compliance request). The run keeps its stored BLOCK decision and signed receipt; the API returns status \"waived\" with ALLOW_DEPLOYMENT and a waiver object, and a waived run is never counted as a pass. A dashboard has a list and a detail screen. Limits: system failures, such as the judge being unavailable, can't be waived, and production-trigger runs are excluded.", <Icon key="i" color="#ab9df2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="M9 12h6" /></Icon>],
+        ["Payload retention setting", "Business and Enterprise Admins set how long stored prompt, response and context text is kept (default 365 days, between 180 and 2,555). Each change is written to the audit log. Deleting expired text is switched on by Quorel, not by the customer.", <Icon key="i" color="#ab9df2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>],
+        ["Workspace erasure on request", "Quorel can erase a whole workspace's data when asked. It is run by Quorel staff, not a self-serve button.", <Icon key="i" color="#ab9df2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></Icon>],
         ["Per-tenant data isolation", "Postgres row-level security scopes every tenant's data to that tenant.", <Icon key="i" color="#ab9df2"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></Icon>],
         ["Zero data retention", "A per-tenant option: prompt, response, and context text from eval runs isn't stored, and judge-tier escalation and PII healing are skipped. Claims sent to the handoff audit are still stored.", <Icon key="i" color="#ab9df2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></Icon>],
       ],
@@ -98,14 +100,13 @@ const groups: {
         ["Policies", "Define the rules a request is gated against.", <Icon key="i" color="#fc9867"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="M14 3v6h6" /></Icon>],
         ["Reports, exportable to CSV or PDF", "Reports on eval results, exportable to CSV or PDF. PDF reports are capped at 5,000 rows. This is a plain report, not a signed assurance report.", <Icon key="i" color="#fc9867"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></Icon>],
         ["Alert rules", "Set the conditions that fire an alert.", <Icon key="i" color="#fc9867"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></Icon>],
-        ["CI/CD deploy gates", <><Coming /> quorel-verify exits non-zero when a case is gated, so your pipeline can block the deploy. A GitHub Action that runs it and comments on the pull request is also coming; both wait on the SDK being published to npm.</>, <Icon key="i" color="#fc9867"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 9a9 9 0 0 1-9 9" /><circle cx="18" cy="6" r="3" /></Icon>],
+        ["CI/CD deploy gates", <>quorel-verify exits non-zero when a case is gated, so your pipeline can block the deploy. A GitHub Action that runs it and comments on the pull request is built but not yet published. <Coming /></>, <Icon key="i" color="#fc9867"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M6 9v6M18 9a9 9 0 0 1-9 9" /><circle cx="18" cy="6" r="3" /></Icon>],
         ["Search", "Find runs, policies, reports, and A2A handoffs.", <Icon key="i" color="#fc9867"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Icon>],
       ],
     },
   ];
 
 const upcoming = [
-  "Separate engineer and compliance views",
   "Historical version comparison",
   "Policy-as-code with quorel.yml",
   "Encryption details",
@@ -132,7 +133,7 @@ export default function Home() {
           <div className="wrap">
             <div className="eyebrow"><span className="dot" /> EARLY ACCESS · EVAL GATING · REST + MCP</div>
             <h1 className="display">Stop finding out your agent hallucinated <span className="accent">from a support ticket.</span></h1>
-            <p className="sub">Quorel scores the agent responses you send it for groundedness against your documents, prompt injection, and PII, audits agent-to-agent handoffs, and returns a pass or block verdict your code enforces before anything ships. The REST API works today; the SDK and CLI are coming to npm. Where self-healing is switched on, Quorel repairs only what it can prove.</p>
+            <p className="sub">Quorel scores the agent responses you send it for groundedness against your documents, prompt injection, and PII, audits agent-to-agent handoffs, and returns a pass or block verdict your code enforces before anything ships. The REST API and MCP tools work today, and the SDK and CLI are on npm. Where self-healing is switched on, Quorel repairs only what it can prove.</p>
             <p className="mcp-line">MCP tools your agent or orchestrator calls to get a verdict before a response ships.</p>
 
             <WaitlistForm id="hero" />
@@ -191,7 +192,7 @@ export default function Home() {
             <div className="solution-banner">
               <div className="slabel">THE MCP-LED FIX</div>
               <h3 className="display">One eval path your agent can call over MCP.</h3>
-              <p>Your agent or orchestrator calls the MCP tools to get a verdict before a response ships. The same checks are available over the REST API (SDK and CLI are coming to npm), heuristics first and judge-tier reasoning only when a score lands near a threshold.</p>
+              <p>Your agent or orchestrator calls the MCP tools to get a verdict before a response ships. The same checks are available over the REST API, SDK and CLI, heuristics first and judge-tier reasoning only when a score lands near a threshold.</p>
             </div>
             <div className="section-eyebrow pillars-eyebrow">THREE PILLARS</div>
             <div className="ps-grid">
@@ -211,7 +212,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section-eyebrow">HOW IT WORKS</div>
             <h2 className="section-title display">Three steps. No new infrastructure.</h2>
-            <p className="section-lead">The REST API works today. The TypeScript SDK and quorel-verify CLI are coming to npm. MCP tools work today.</p>
+            <p className="section-lead">The REST API and MCP tools work today. The TypeScript SDK and quorel-verify CLI are on npm.</p>
             {/* TODO(founder): link the product's dual-tier docs page (/docs/dual-tier-eval-architecture) here once it is public. */}
             <p className="section-lead">What the first tier can and can&apos;t tell: groundedness is word overlap with your documents and similarity is a lexical comparison, so neither understands meaning. Opt-in embedding scores are recorded beside them but never gate a decision, because there is no calibration data for them yet. Explicit negation is caught; a contradiction in different words can still pass. Prompt-injection detection is pattern-based and catches canonical wording; on our own held-out test it missed most unseen phrasings, so treat it as a tripwire, not a defense. A judge model reviews only scores near a threshold. Accuracy has not been measured yet.</p>
             <div className="steps-row">
