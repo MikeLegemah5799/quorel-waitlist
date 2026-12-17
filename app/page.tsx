@@ -45,6 +45,7 @@ const groups: {
         ["MCP manifest scan, pin & drift gate", <>You submit an MCP server&apos;s tools/list manifest; Quorel scans it for injection-style tool descriptions, hashes it, and can pin an approved version and flag drift when it changes. A human approves a pin. A dashboard shows a servers list, a server detail with check history and pin history, and a check review screen with a diff against the pinned version and the approve action; it appears only in workspaces where the feature is switched on. Quorel never connects to your MCP server. Limits: tools only, scanning can be evaded, and a pin approves a manifest, not behavior. Enabled per workspace (off by default). REST works today; the quorel-verify mcp CLI command and the GitHub Action option are <Coming /> with the npm publish.</>, <Icon key="i" color="#78dce8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></Icon>],
         ["REST API", "Send evals and handoff audits straight to the API, authenticated with scoped API keys. An API key can be limited to a named set of agents, fixed at creation; it applies to REST and MCP calls.", <Icon key="i" color="#78dce8"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1" /></Icon>],
         ["SDK & CLI", <>The TypeScript SDK and the quorel-verify CLI are published on npm as @quorel/sdk. They call the same eval path as the REST API and MCP tools. Hosted access opens with early access.</>, <Icon key="i" color="#78dce8"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></Icon>],
+        ["Promptfoo results import", <><Coming /> Feed a Promptfoo results file to quorel-verify with --from-promptfoo (or the GitHub Action). Quorel re-scores each probe on its own; Promptfoo&apos;s verdict is stored and signed into the receipt beside it and never changes Quorel&apos;s verdict, and a probe Promptfoo failed makes the CLI gate stricter, never looser. It ships with the next SDK release and has only been tested on a synthetic file so far.</>, <Icon key="i" color="#78dce8"><path d="M4 4h16v6H4zM4 14h16v6H4z" /></Icon>],
         ["Heuristic fast path", "Deterministic checks run first, with no model call. Judge-tier reasoning is for scores that land near a policy threshold.", <Icon key="i" color="#78dce8"><path d="M13 2 3 14h7l-1 8 10-12h-7z" /></Icon>],
       ],
     },
@@ -64,6 +65,7 @@ const groups: {
         ["Dashboard", "Eval score trends, active alerts, and recent runs from your own eval traffic.", <Icon key="i" color="#a9dc76"><path d="M3 3v18h18" /><path d="M18 17V9M13 17V5M8 17v-3" /></Icon>],
         ["Failure alerts", <>Alert triggers: any failed result, any flagged result, a failed PII check, an agent-to-agent trust violation, an undeclared agent-to-agent pathway, agent card drift, or an eval score below 0.85. Sent to Slack, a webhook, or email. Email goes to the addresses of current workspace members.</>, <Icon key="i" color="#a9dc76"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z" /></Icon>],
         ["Signed verdict receipts", "Where receipts are switched on, a verdict comes with a signed receipt that anyone can verify without an account, against Quorel's published public keys.", <Icon key="i" color="#a9dc76"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><path d="m9 15 2 2 4-4" /></Icon>],
+        ["A2A anomaly and repeat-blind-faith flags", "A handoff that cited a receipt which could not be used to heal it shows an Anomaly panel with the recorded reason. An agent that has received 3 or more blind-faith handoffs in 7 days is flagged on the topology. Both are visibility only: neither changes a gate or a verdict.", <Icon key="i" color="#a9dc76"><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17h.01" /></Icon>],
         ["Immutable audit trail", "Every gate decision logged append-only and hash-chained, tied to policy and timestamp.", <Icon key="i" color="#a9dc76"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="9" /></Icon>],
       ],
     },
@@ -72,7 +74,7 @@ const groups: {
       wide: true,
       cards: [
         ["Fix suggestions", "When switched on, gated runs carry a suggested_fix: the pattern, how often it occurred in 7 days, what to try next.", <Icon key="i" color="#ffd866"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z" /></Icon>],
-        ["PII auto-redaction", "Redact the exact flagged span, re-run only the PII check, keep the original for audit.", <Icon key="i" color="#ffd866"><path d="M4 7h16M4 12h10M4 17h16" /></Icon>],
+        ["PII auto-redaction", "Redact the exact flagged span, re-run only the PII check, keep the original for audit. Admins can set the replacement text (up to 32 characters; the default is [REDACTED]).", <Icon key="i" color="#ffd866"><path d="M4 7h16M4 12h10M4 17h16" /></Icon>],
         ["A2A reference restore", "Relink a lost source reference only when the claim already passed groundedness.", <Icon key="i" color="#ffd866"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></Icon>],
         ["Healed status", "Healed is its own status, with an audit entry linked to the original gate event.", <Icon key="i" color="#ffd866"><path d="M20 6 9 17l-5-5" /></Icon>],
       ],
@@ -108,7 +110,7 @@ const groups: {
 
 const upcoming = [
   "Historical version comparison",
-  "Policy-as-code with quorel.yml",
+  "quorel.yml: a stricter-only gate file for quorel-verify (built, ships in the next SDK release)",
   "Encryption details",
   "Data residency regions",
   "SOC 2 evidence package",
